@@ -320,7 +320,16 @@ export RBXSYNC_API_KEY=YOUR_API_KEY
 rbxsync sync
 ```
 
-The `--api-key` flag takes precedence over the environment variable.
+Or put it in a `.env` file next to `rbxsync.toml` (keep that file out of git):
+
+```sh
+# .env
+RBXSYNC_API_KEY=YOUR_API_KEY
+```
+
+Only `RBXSYNC_API_KEY` is read from `.env`, and only from the directory of the config file
+(not its parents); nothing else in the file is loaded. The `--api-key` flag takes precedence
+over the environment variable, which takes precedence over `.env`.
 
 ### Required API scopes
 
