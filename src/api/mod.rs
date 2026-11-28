@@ -82,7 +82,7 @@ impl RbxClient {
     /// API key header for Open Cloud endpoints.
     pub fn api_key_header(&self) -> Result<&str> {
         self.api_key.as_deref().ok_or_else(|| {
-            anyhow::anyhow!("--api-key or RBXSYNC_API_KEY env var is required for this operation")
+            anyhow::anyhow!("--api-key, the RBXSYNC_API_KEY env var or RBXSYNC_API_KEY in .env is required for this operation")
         })
     }
 

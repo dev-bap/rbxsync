@@ -5,8 +5,10 @@ use rbxsync::commands;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    dotenvy::dotenv().ok(); // Load .env file if present
-    let cli = Cli::parse();
+    let mut cli = Cli::parse();
+    if cli.api_key.is_none() {
+        cli.api_key = rbxsync::dotenv::api_key_from_dotenv(&cli.config)?;
+    }
 
     match &cli.command {
         Commands::Init {

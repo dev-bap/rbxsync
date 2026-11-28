@@ -16,7 +16,7 @@ pub struct Cli {
     #[arg(long, global = true, default_value = "rbxsync.toml")]
     pub config: PathBuf,
 
-    /// Roblox Open Cloud API key. Can also be set with the RBXSYNC_API_KEY environment variable
+    /// Roblox Open Cloud API key. Can also be set with the RBXSYNC_API_KEY environment variable or in a .env file
     #[arg(
         long,
         global = true,
@@ -24,7 +24,9 @@ pub struct Cli {
         hide_env_values = true,
         long_help = "\
 Roblox Open Cloud API key.
-Can also be set via the RBXSYNC_API_KEY environment variable.
+Can also be set via the RBXSYNC_API_KEY environment variable, or as
+RBXSYNC_API_KEY=... in a .env file next to the config file.
+Precedence: --api-key, then the environment variable, then .env.
 Create one at: https://create.roblox.com/dashboard/credentials
 
 Required API scopes:
