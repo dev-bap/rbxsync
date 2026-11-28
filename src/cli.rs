@@ -21,6 +21,7 @@ pub struct Cli {
         long,
         global = true,
         env = "RBXSYNC_API_KEY",
+        hide_env_values = true,
         long_help = "\
 Roblox Open Cloud API key.
 Can also be set via the RBXSYNC_API_KEY environment variable.
