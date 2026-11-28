@@ -5,6 +5,7 @@ use rbxsync::commands;
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    dotenvy::dotenv().ok(); // Load .env file if present
     let cli = Cli::parse();
 
     match &cli.command {
